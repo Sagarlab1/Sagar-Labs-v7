@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagar Labs v7 | Consultoría de Estrategia AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-900 font-sans">
+
+    <nav class="p-6 border-b bg-white">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center text-white font-bold text-xl">S</div>
+                <span class="text-2xl font-bold tracking-tighter text-slate-800">SAGAR LABS <span class="text-blue-600">v7</span></span>
+            </div>
+            <div class="text-sm font-medium text-slate-500 italic">Problem-First AI Strategy</div>
+        </div>
+    </nav>
+
+    <header class="hero-gradient text-white py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">Deje de jugar a la lotería con la IA</h1>
+            <p class="text-xl text-slate-300 mb-8">El 72% de los proyectos de IA fracasan por priorizar la tecnología sobre el problema. Nosotros garantizamos su ROI.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#diagnostico" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-lg font-bold transition">Obtener Diagnóstico Gratis</a>
+                <a href="#servicios" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white px-8 py-4 rounded-lg font-bold transition">Ver Servicios Premium</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="diagnostico" class="py-20 px-6">
+        <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-xl border border-slate-100">
+            <h2 class="text-3xl font-bold mb-2 text-center text-slate-800">Veredicto de Viabilidad</h2>
+            <p class="text-center text-slate-500 mb-10">Complete este formulario para calificar su proyecto de 1 a 100.</p>
+            
+            <form id="aiForm" class="space-y-6">
+                <div>
+                    <label class="block font-bold mb-2">1. Impacto Financiero</label>
+                    <p class="text-sm text-slate-500 mb-3">¿El problema afecta al menos al 10% de sus ingresos o costos?</p>
+                    <select id="p1" class="w-full p-3 border rounded-lg bg-gray-50 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="20">Sí, impacto crítico y directo</option>
+                        <option value="10">Impacto moderado / Indirecto</option>
+                        <option value="0">No estoy seguro / Impacto bajo</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-2">2. Estado de los Datos</label>
+                    <p class="text-sm text-slate-500 mb-3">¿Sus datos están centralizados y limpios?</p>
+                    <select id="p2" class="w-full p-3 border rounded-lg bg-gray-50 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="20">Centralizados y listos para usar</option>
+                        <option value="10">Dispersos pero accesibles (Excel/PDF)</option>
+                        <option value="0">No tenemos datos o están muy sucios</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-2">3. Urgencia (PainOnSocial)</label>
+                    <p class="text-sm text-slate-500 mb-3">¿Es una necesidad real de mercado o solo curiosidad?</p>
+                    <select id="p3" class="w-full p-3 border rounded-lg bg-gray-50 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="20">Urgencia máxima (Demanda validada)</option>
+                        <option value="10">Deseable, pero no urgente</option>
+                        <option value="0">Exploración teórica</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-2">4. Compromiso de Liderazgo</label>
+                    <p class="text-sm text-slate-500 mb-3">¿Hay presupuesto y decisión ejecutiva?</p>
+                    <select id="p4" class="w-full p-3 border rounded-lg bg-gray-50 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="20">Sponsor ejecutivo asignado y presupuesto</option>
+                        <option value="10">Interés ejecutivo sin presupuesto fijo</option>
+                        <option value="0">Iniciativa aislada de un departamento</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-2">5. Viabilidad Técnica</label>
+                    <p class="text-sm text-slate-500 mb-3">¿La IA actual puede resolver esto sin errores críticos?</p>
+                    <select id="p5" class="w-full p-3 border rounded-lg bg-gray-50 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="20">Tarea clara para Agentes/LLM</option>
+                        <option value="10">Requiere lógica compleja o RAG avanzado</option>
+                        <option value="0">Riesgo alto de alucinaciones o errores</option>
+                    </select>
+                </div>
+
+                <button type="button" onclick="calcularScore()" class="w-full bg-slate-900 text-white p-4 rounded-lg font-bold hover:bg-slate-800 transition">Calcular Veredicto</button>
+            </form>
+
+            <div id="resultado" class="mt-8 p-6 rounded-xl hidden text-center border-2">
+                <h3 class="text-2xl font-bold mb-2" id="resultadoTitulo"></h3>
+                <div class="text-5xl font-black mb-4" id="scoreNumero">0/100</div>
+                <p id="resultadoMensaje" class="mb-6 text-slate-700"></p>
+                <a id="waButton" href="#" target="_blank" class="inline-block bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-full font-bold transition">Enviar Reporte a WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-20 bg-slate-100 px-6 text-center">
+        <h2 class="text-4xl font-bold mb-12">Nuestros Servicios Estratégicos</h2>
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-blue-400">
+                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Gratis</span>
+                <h3 class="text-2xl font-bold my-4 text-slate-800">IA Readiness Audit</h3>
+                <p class="text-slate-600 mb-6 italic">Identifique los 3 bloqueos que están matando su innovación hoy mismo.</p>
+                <ul class="text-left space-y-3 mb-8 text-slate-600">
+                    <li>✓ Score de viabilidad preliminar</li>
+                    <li>✓ Diagnóstico de deuda de datos</li>
+                    <li>✓ Plan de acción inicial</li>
+                </ul>
+                <button class="w-full border-2 border-blue-600 text-blue-600 font-bold p-3 rounded-lg">Obtener PDF Gratis</button>
+            </div>
+
+            <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-xl border-t-4 border-blue-500 transform scale-105">
+                <span class="text-blue-400 font-bold uppercase tracking-wider text-sm">Premium</span>
+                <h3 class="text-2xl font-bold my-4">Veredicto 360°</h3>
+                <p class="text-slate-300 mb-6 italic">La consultoría definitiva para asegurar el ROI de su proyecto de IA.</p>
+                <ul class="text-left space-y-3 mb-8 text-slate-300">
+                    <li>✓ Auditoría profunda de arquitectura</li>
+                    <li>✓ Diseño de Workflow (Rewiring)</li>
+                    <li>✓ Selección de Stack Tecnológico</li>
+                    <li>✓ Business Case & Proyección ROI</li>
+                </ul>
+                <button class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold p-3 rounded-lg">Solicitar Consultoría</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function calcularScore() {
+            const p1 = parseInt(document.getElementById('p1').value);
+            const p2 = parseInt(document.getElementById('p2').value);
+            const p3 = parseInt(document.getElementById('p3').value);
+            const p4 = parseInt(document.getElementById('p4').value);
+            const p5 = parseInt(document.getElementById('p5').value);
+            
+            const total = p1 + p2 + p3 + p4 + p5;
+            const resDiv = document.getElementById('resultado');
+            const resTitulo = document.getElementById('resultadoTitulo');
+            const resMensaje = document.getElementById('resultadoMensaje');
+            const scoreNum = document.getElementById('scoreNumero');
+            
+            resDiv.classList.remove('hidden');
+            scoreNum.innerText = total + "/100";
+
+            let mensajeWhatsApp = "";
+
+            if (total >= 80) {
+                resDiv.className = "mt-8 p-6 rounded-xl text-center border-2 border-green-500 bg-green-50";
+                resTitulo.innerText = "PROYECTO ALTAMENTE VIABLE";
+                resMensaje.innerText = "Su proyecto tiene una sólida base para el éxito. Es momento de pasar a la fase de prototipado inmediato.";
+                mensajeWhatsApp = `Hola Sagar Labs v7. Mi proyecto obtuvo un puntaje de ${total}/100. Es de alta viabilidad, quiero agendar una consultoría premium.`;
+            } else if (total >= 60) {
+                resDiv.className = "mt-8 p-6 rounded-xl text-center border-2 border-yellow-500 bg-yellow-50";
+                resTitulo.innerText = "VIABILIDAD MODERADA";
+                resMensaje.innerText = "Existen riesgos que podrían causar el fracaso del proyecto. Necesita corregir los bloqueos antes de invertir capital.";
+                mensajeWhatsApp = `Hola Sagar Labs v7. Mi proyecto obtuvo un puntaje de ${total}/100. Necesito ayuda para mitigar los riesgos detectados.`;
+            } else {
+                resDiv.className = "mt-8 p-6 rounded-xl text-center border-2 border-red-500 bg-red-50";
+                resTitulo.innerText = "RIESGO DE FRACASO ALTO";
+                resMensaje.innerText = "No se recomienda proceder bajo las condiciones actuales. Es necesario re-estructurar la estrategia de datos o el enfoque de negocio.";
+                mensajeWhatsApp = `Hola Sagar Labs v7. Mi proyecto obtuvo un puntaje de ${total}/100. Deseo saber qué cambios radicales necesito para hacerlo viable.`;
+            }
+
+            document.getElementById('waButton').href = `https://wa.me/?text=${encodeURIComponent(mensajeWhatsApp)}`;
+        }
+    </script>
+</body>
+</html>
